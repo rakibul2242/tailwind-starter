@@ -59,13 +59,14 @@
   </script>
 </head>
 <body>
-  <div id="app"></div>
   <script>
-    fetch('body.html')
-      .then(res => res.text())
-      .then(html => {
-        document.getElementById('app').innerHTML = html;
-      });
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', 'body.html', false);
+    xhr.send();
+    const doc = new DOMParser().parseFromString(xhr.responseText, 'text/html');
+    const bodyContent = doc.querySelector('body').innerHTML;
+    document.body.className = doc.querySelector('body').className;
+    document.body.innerHTML = bodyContent;
   </script>
 </body>
 </html>
