@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    const primary = '#38CE00';
+    const secondary = '#6c757d';
+
+    function mix(color, pct, withColor) {
+      const hex = color.replace('#', '');
+      const r = parseInt(hex.substring(0, 2), 16);
+      const g = parseInt(hex.substring(2, 4), 16);
+      const b = parseInt(hex.substring(4, 6), 16);
+      const wHex = withColor.replace('#', '');
+      const wr = parseInt(wHex.substring(0, 2), 16);
+      const wg = parseInt(wHex.substring(2, 4), 16);
+      const wb = parseInt(wHex.substring(4, 6), 16);
+      const rr = Math.round(r * pct + wr * (1 - pct));
+      const gg = Math.round(g * pct + wg * (1 - pct));
+      const bb = Math.round(b * pct + wb * (1 - pct));
+      return `#${rr.toString(16).padStart(2, '0')}${gg.toString(16).padStart(2, '0')}${bb.toString(16).padStart(2, '0')}`;
+    }
+
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  mix(primary, 0.10, '#ffffff'),
+              100: mix(primary, 0.20, '#ffffff'),
+              200: mix(primary, 0.30, '#ffffff'),
+              300: mix(primary, 0.50, '#ffffff'),
+              400: mix(primary, 0.70, '#ffffff'),
+              500: primary,
+              600: mix(primary, 0.80, '#000000'),
+              700: mix(primary, 0.70, '#000000'),
+              800: mix(primary, 0.60, '#000000'),
+              900: mix(primary, 0.50, '#000000'),
+              DEFAULT: primary,
+              'primary-text': '#ffffff',
+              'primary-hover': mix(primary, 0.90, '#000000'),
+              'primary-ring': 'rgba(56, 206, 0, 0.4)',
+              'secondary': secondary,
+              'secondary-text': '#ffffff',
+              'secondary-hover': mix(secondary, 0.85, '#000000'),
+              'secondary-ring': 'rgba(108, 117, 125, 0.4)',
+              'card-background': '#ffffff',
+              'page-background': '#f8f9fa',
+              'highlight-background': '#f1f3f5',
+              'background-text': '#212529',
+            },
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+</html>

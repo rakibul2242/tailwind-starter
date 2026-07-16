@@ -1,0 +1,16 @@
+:root {
+  --primary: #38CE00;
+  --primary-button-text: #ffffff;
+  --primary-button-hover: #2fb500;
+  --primary-button-focus-ring: rgba(56, 206, 0, 0.4);
+
+  --secondary: #6c757d;
+  --secondary-button-text: #ffffff;
+  --secondary-button-hover: #5a6268;
+  --secondary-button-focus-ring: rgba(108, 117, 125, 0.4);
+
+  --bg-card: #ffffff;
+  --bg-page: #f8f9fa;
+  --bg-highlight: #f1f3f5;
+  --bg-text: #212529;
+}
