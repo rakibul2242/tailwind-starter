@@ -1,5 +1,5 @@
+// Body content - paste your HTML below between the backticks
 document.body.classList.add('bg-brand-page-background', 'text-brand-background-text', 'min-h-screen');
-
 document.body.innerHTML = `
 
   <!-- Navbar -->
