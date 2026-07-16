@@ -59,14 +59,6 @@
   </script>
 </head>
 <body>
-  <script>
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', 'body.html', false);
-    xhr.send();
-    const doc = new DOMParser().parseFromString(xhr.responseText, 'text/html');
-    const bodyContent = doc.querySelector('body').innerHTML;
-    document.body.className = doc.querySelector('body').className;
-    document.body.innerHTML = bodyContent;
-  </script>
+  <script src="body-content.js"></script>
 </body>
 </html>
